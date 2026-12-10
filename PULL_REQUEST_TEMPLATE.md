@@ -8,6 +8,8 @@ What this changes and why.
 
 ## Linear
 
+<!-- The issue key, e.g. ENG-1234, here or in the title. Text inside these comment markers does not count. -->
+
 -
 
 ## Verification
