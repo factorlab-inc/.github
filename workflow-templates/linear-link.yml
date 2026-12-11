@@ -1,0 +1,31 @@
+name: Linear link
+
+# Flags a pull request that names no Linear issue (ENG-1234) in its branch,
+# title or body. The rule, its exemptions and the reasoning live once in
+# factorlab-ops and are shared by every repo that deploys to production; this
+# file only owns the trigger and the mode. Naming rule: the organization
+# CONTRIBUTING.md (factorlab-inc/.github).
+#
+# warn: annotate and stay green. Flip to block once warnings here are at zero.
+#
+# After adding this to a repository, add it to the pins list in
+# factorlab-ops github/workflow-pins/consumers.json, so the weekly pin check
+# covers it.
+
+on:
+  pull_request:
+    # edited: the fix for a missing reference is a title edit, so rerun on it.
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  linear-link:
+    # Pinned by commit SHA, never by a tag. Bumping it is how a change to the
+    # shared rule reaches the repository. The weekly pin check in factorlab-ops
+    # fails when this SHA, here or in any copy made from this template, falls
+    # behind the shared workflow.
+    uses: factorlab-inc/factorlab-ops/.github/workflows/linear-link.yml@9dcf614754adbdeb7ce63ddeb6455717953b2383
+    with:
+      mode: warn

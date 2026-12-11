@@ -22,6 +22,8 @@ Every repository that deploys to production runs the `Linear link` check on its 
 
 These PRs pass without a key: Dependabot, SBOM refresh branches, and sync or promotion PRs whose head is `main`, `master`, `develop` or `release/*`.
 
+To add the check to another repository, open its Actions tab, choose New workflow, and pick **Linear link** under "By FactorLab". Then list the repository in `github/workflow-pins/consumers.json` in factorlab-ops, so the weekly pin check covers it.
+
 A repository starts the check in `warn` mode: a PR with no key gets an annotation and stays green. It moves to `block` once its warnings reach zero.
 
 ## Pull request template
