@@ -1,0 +1,6 @@
+{
+  "name": "Linear link",
+  "description": "Flag pull requests that name no Linear issue (ENG-1234). Calls the shared check in factorlab-ops, pinned by SHA, in warn mode.",
+  "iconName": "octicon link",
+  "categories": ["Automation"]
+}
